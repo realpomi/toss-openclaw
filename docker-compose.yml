@@ -1,0 +1,16 @@
+services:
+  browserless:
+    image: ghcr.io/browserless/chromium:latest
+    container_name: toss-openclaw-browserless
+    restart: unless-stopped
+    ports:
+      - '3001:3000'
+    environment:
+      TOKEN: local-dev-token
+      CONCURRENT: 5
+      TIMEOUT: 120000
+      QUEUED: 10
+      CORS: true
+      HOST: 0.0.0.0
+      DEBUG: browserless:*
+    shm_size: 1gb
